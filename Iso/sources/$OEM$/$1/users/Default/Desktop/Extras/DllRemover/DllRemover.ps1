@@ -17,7 +17,8 @@ if (-not $sourceScript -or -not (Test-Path -LiteralPath $sourceScript)) {
     exit 1
 }
 $CriticalProcesses = @(
-    'ctfmon'
+    'ctfmon',
+    'explorer'
 )
 # Check admin privileges
 $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")
