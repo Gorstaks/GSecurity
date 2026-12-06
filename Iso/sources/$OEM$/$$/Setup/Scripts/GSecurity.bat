@@ -25,6 +25,11 @@ for /f "tokens=*" %%C in ('dir /b /o:n *.reg') do (
     reg import "%%C"
 )
 
+:: SvcHostSplitDisable - isolate every service into its own svchost process
+for /f "tokens=*" %%S in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services"') do (
+    reg add "%%S" /v SvcHostSplitDisable /t REG_DWORD /d 1 /f >nul 2>&1
+)
+
 :: UAC
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "ConsentPromptBehaviorAdmin" /t REG_DWORD /d "5" /f
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "ConsentPromptBehaviorUser" /t REG_DWORD /d "1" /f
@@ -67,10 +72,8 @@ sc stop RemoteRegistry
 sc config SNMP start= disabled
 sc stop SNMP
 
-:: SvcHostSplitDisable - isolate every service into its own svchost process
-for /f "tokens=*" %%S in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services"') do (
-    reg add "%%S" /v SvcHostSplitDisable /t REG_DWORD /d 1 /f >nul 2>&1
-)
+:: Protection
+Sentinel.exe --quiet
 
 :: Bios tweak
 %windir%\system32\bcdedit.exe /set nx AlwaysOn
