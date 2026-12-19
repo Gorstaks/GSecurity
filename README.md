@@ -130,11 +130,13 @@ Typical flags for `Antivirus.ps1` (see script header for the full list):
 ## Bundled installers
 
 The default desktop includes Ceprkac 1.0.4 under
-`Extras\Browser\Ceprkac-1.0.4-Setup.exe` and Gnyida 4.1.5 under
-`Extras\Protection\GnyidaSetup-4.1.5.exe`.
+`Extras\Browser\Ceprkac-1.0.4-Setup.exe` and Gnyida 4.1.6 under
+`Extras\Protection\GnyidaSetup-4.1.6.exe`.
 The bundled Ceprkac installer includes the updated paired-password fill for
 login dialogs, including open shadow roots. Its SHA-256 is
 `12ff0346dd1ef54514a08a4010f62783a7ab0016880c6246e4e1d5a3af144a8a`.
+The Gnyida installer SHA-256 is
+`50c667df4872b38b6b0e45a7c0f7a55f37d868e25d25fbf2bfcdeb36ecb8f56c`.
 The installers are available on the desktop after deployment.
 
 ## Building a bootable image
