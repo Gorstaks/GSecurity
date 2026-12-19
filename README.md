@@ -127,6 +127,14 @@ Typical flags for `Antivirus.ps1` (see script header for the full list):
 
 ---
 
+## Bundled installers
+
+The default desktop includes Ceprkac 1.0.6 under
+`Extras\Browser\Ceprkac-1.0.6-Setup.exe` and Gnyida 4.1.5 under
+`Extras\Protection\GnyidaSetup-4.1.5.exe`.
+Ceprkac 1.0.6 fills the paired password when an account is selected on a
+login form. The installers are available on the desktop after deployment.
+
 ## Building a bootable image
 
 1. Start from a **Windows installation ISO** or extracted `sources\install.wim`.  
