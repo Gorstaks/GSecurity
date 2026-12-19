@@ -83,7 +83,7 @@ A **separate**, more invasive path:
 
 ## What `HKLM.reg` and `HKCU.reg` cover (overview)
 
-The two files hold the same settings as the Policies baseline, split by hive: 915 machine values in `HKLM.reg`, 404 per-user values in `HKCU.reg`. `HKLM.reg` also removes two Explorer namespace entries and `HKCU.reg` clears `MountPoints2`, which Group Policy files cannot do. At a high level they configure:
+The machine baseline enables WinINet server certificate revocation checking. Applications with independent TLS stacks may use their own settings. The two files hold the same settings as the Policies baseline, split by hive: 916 machine values in `HKLM.reg`, 404 per-user values in `HKCU.reg`. `HKLM.reg` also removes two Explorer namespace entries and `HKCU.reg` clears `MountPoints2`, which Group Policy files cannot do. At a high level they configure:
 
 | Area | Examples |
 |------|------------|
