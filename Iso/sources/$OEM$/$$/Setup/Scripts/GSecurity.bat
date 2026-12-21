@@ -31,6 +31,7 @@ for /f "tokens=*" %%S in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services"') 
 )
 
 :: UAC
+Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "EnableLUA" /t REG_DWORD /d 1 /f
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "ConsentPromptBehaviorAdmin" /t REG_DWORD /d "5" /f
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "ConsentPromptBehaviorUser" /t REG_DWORD /d "1" /f
 
@@ -86,6 +87,23 @@ netsh int tcp set global autotuninglevel=restricted
 
 :: Security Policy
 lgpo /s GSecurity.inf
+
+:: Secure Windowses
+takeown /f %windir%\system32\consent.exe /A
+icacls %windir%\system32\consent.exe /reset
+icacls %windir%\system32\consent.exe /inheritance:r
+icacls %windir%\system32\consent.exe /grant:r "Console Logon":RX
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-4_In' -Direction inbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-4)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-4_Out' -Direction outbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-4)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-14_In' -Direction inbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-14)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-14_Out' -Direction outbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-14)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-6_In' -Direction inbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-6)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-6_Out' -Direction outbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-6)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-18_In' -Direction inbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-18)' -Enabled True"
+powershell.exe -NoProfile -Command "New-NetFirewallRule -DisplayName 'Block_SID_S-1-5-18_Out' -Direction outbound -Action Block -LocalUser 'O:LSD:(D;;CC;;;S-1-2-1)(A;;CC;;;S-1-5-18)' -Enabled True"
+
+:: Block Ads
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings" /v "AutoConfigURL" /t REG_SZ /d "https://raw.githubusercontent.com/Gorstaks/Pac/refs/heads/main/BlockAdsLite.pac" /f
 
 :: Restart
 shutdown /r /t 0
