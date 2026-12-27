@@ -1,31 +1,10 @@
-<div align="center">
-
 # GSecurity
 
-### Gorstak Windows **OEM hardening** & **first-boot** toolkit
+GSecurity customizes Windows during installation and first boot. The repository combines unattended setup, OEM files, registry imports, firewall settings, browser policies and optional scripts.
 
-*Ship a custom Windows image with registry policy, firewall posture, browser controls, and optional Gorstak security scriptswithout leaving everything scattered across random folders.*
+**Do not put the entire bundle on installation media without reviewing it.** A first boot can apply settings before you have a normal desktop. A change that suits a single-user PC may disable services, break remote administration or conflict with an organization's policy.
 
-[![Windows](https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white)](#)
-[![Gorstak](https://img.shields.io/badge/Gorstak-OEM-5C6BC0?style=flat)](#)
-
-</div>
-
----
-
-## What this is
-
-**GSecurity** is not a single executableit is an **ISO / deployment bundle** built around Microsofts unattended setup (`autounattend.xml`) and **`$OEM$` distribution folders**. It layers **Gorstak-branded defaults**, **aggressive system hardening** (mostly via `.reg` merges), and a **Bin** toolbox of PowerShell agents that complement [GEDR](https://gorstak.eu) and the broader Gorstak stack.
-
-Use it when you want:
-
-- A **repeatable** baseline after clean Windows install  
-- **Enterprise-style** browser policies (extensions, PAC, QUIC toggles, SmartScreen levels)  
-- **Firewall / Defender / ASR** and **telemetry reduction** in one import pass  
-- **Shell quality-of-life** (admin PowerShell here, firewall desktop menu, file hashes, ownership shortcuts)  
-- Optional **PowerShell EDR orchestration** (`Antivirus.ps1`) aligned with the GEDR product line  
-
----
+Start with the [repository map](#repository-map). Trace the [setup sequence](#how-setup-is-wired), check the scripts and bundled installers, then test the resulting image in a virtual machine. Keep unmodified Windows media available.
 
 ## Repository map
 
