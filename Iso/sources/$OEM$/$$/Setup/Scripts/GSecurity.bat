@@ -14,6 +14,12 @@ cd /d "%~dp0"
 takeown /f %windir%\System32\Oobe\useroobe.dll /A
 icacls %windir%\System32\Oobe\useroobe.dll /reset
 icacls %windir%\System32\Oobe\useroobe.dll /inheritance:r
+for %%L in (A B C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
+    if exist "%%L:\" (
+        takeown /f "%%L:\\" /a
+        icacls "%%L:\\" /remove Everyone /grant Administrators:F /grant System:F /grant "CONSOLE LOGON":M /grant Users:RX
+    )
+)
 
 :: Execute Powershell (.ps1) files alphabetically (non-blocking)
 for /f "tokens=*" %%A in ('dir /b /o:n *.ps1') do (
@@ -72,6 +78,10 @@ sc config RemoteRegistry start= disabled
 sc stop RemoteRegistry
 sc config SNMP start= disabled
 sc stop SNMP
+sc config RasMan start= disabled
+sc stop RasMan
+sc config SstpSvc start= disabled
+sc stop SstpSvc
 
 :: Bios tweak
 %windir%\system32\bcdedit.exe /set nx AlwaysOn
