@@ -17,7 +17,7 @@ icacls %windir%\System32\Oobe\useroobe.dll /inheritance:r
 for %%L in (A B C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
     if exist "%%L:\" (
         takeown /f "%%L:\\" /a
-        icacls "%%L:\\" /remove Everyone /grant Administrators:F /grant System:F /grant "CONSOLE LOGON":M /grant Users:RX
+        icacls "%%L:\\" /remove Everyone /remove "Authenticated Users" /grant Administrators:F /grant System:F /grant "CONSOLE LOGON":M /grant Users:RX
     )
 )
 
