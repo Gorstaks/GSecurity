@@ -21,10 +21,10 @@ for %%L in (A B C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
     )
 )
 
-:: Execute Powershell (.ps1) files alphabetically (non-blocking)
-for /f "tokens=*" %%A in ('dir /b /o:n *.ps1') do (
-    powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "%%A"
-)
+rem :: Execute Powershell (.ps1) files alphabetically (non-blocking)
+rem for /f "tokens=*" %%A in ('dir /b /o:n *.ps1') do (
+rem     powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "%%A"
+rem )
 
 :: Execute Registry (.reg) files alphabetically
 for /f "tokens=*" %%C in ('dir /b /o:n *.reg') do (
